@@ -44,6 +44,16 @@ Dependency-Check, Trivy, SBOM) und meldet den Commit-Status `blackfort/sicherhei
 Force-Pushes. Actions sind auf Commits gepinnt. Ausnahmen von Scanner-Regeln nur gezielt an der
 Fundstelle (`nosemgrep: <regel>`, `# nosec <id>`) mit Begründung, nie global.
 
+**Abhängigkeits-Updates (#180, M-14):** Renovate läuft im Lab-Jenkins (Job `renovate-github`,
+Konfiguration `christian/renovate-config`, Regeln in `renovate.json`). Updates frühestens 14 Tage
+nach Erscheinen, Sicherheitsmeldungen (OSV) sofort. Zusammengeführt wird automatisch per GitHub
+Auto-Merge, also nur mit allen sechs grünen Pflicht-Checks. Ausgenommen sind Majors und die
+Bibliotheken aus `AUDITS.md` samt Rust-Toolchain: dort öffnet Renovate nur den PR (Label `human`),
+die Prüfung nach `docs/protokoll.md` Abschnitt 16 bleibt von Hand. Commits und PR-Titel tragen
+`(#180)`. `main` wird täglich neu geprüft, auch ohne Commit: `.github/workflows/taeglich.yml`
+(cargo-deny, cargo-audit) und der Jenkins-Job `days-and-keys-sicherheit`, der bei rotem `main`
+ein Issue mit Label `security` öffnet und es wieder schließt, sobald `main` grün ist.
+
 ## Bauen
 
 `cd core && cargo test --locked` (Toolchain aus `core/rust-toolchain.toml`). Der Kern hat keine
