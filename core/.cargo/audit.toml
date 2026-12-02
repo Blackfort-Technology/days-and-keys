@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
-# Zurückgezogene Pakete prüft cargo-deny (deny.toml, mit benannter Ausnahme für zip, #157);
-# cargo-audit kennt keine Ausnahme je Paket und prüft hier nur Sicherheitsmeldungen.
+# Zurückgezogene Pakete prüft cargo-deny (deny.toml), cargo-audit prüft hier nur Sicherheitsmeldungen.
 [yanked]
 enabled = false
 
-# Dieselben zip-Meldungen wie in deny.toml, gleiche Begründung (#163, #172).
 [advisories]
 # basic-toml: nicht mehr gepflegt, nur zur Bauzeit über uniffi_bindgen (askama), wie in deny.toml (#172).
-ignore = ["RUSTSEC-2026-0367", "RUSTSEC-2026-0368", "RUSTSEC-2026-0369", "RUSTSEC-2026-0429", "RUSTSEC-2026-0374"]
+ignore = ["RUSTSEC-2026-0374"]
