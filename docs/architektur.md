@@ -426,7 +426,7 @@ geprüft werden.
 
 ### AE-15 Speicher auf dem Gerät
 
-- **Entscheidung:** SQLite über `rusqlite` 0.40.2 mit `bundled` (SQLite ≥ 3.53.4), eine Datei
+- **Entscheidung:** SQLite über `rusqlite` (gepinnt in `AUDITS.md`, derzeit 0.43.0) mit `bundled` (SQLite ≥ 3.54.0, #179), eine Datei
   im WAL-Modus, Tabellen `WITHOUT ROWID`, Zufalls-IDs, `secure_delete=ON`. Inhalte nur als
   Chiffretext. Für Verläufe verschlüsselte **Verlaufsblöcke** je Lebensmonat unter einem
   Teilschlüssel aus `KK`; hochsensible Indizes nur unter `KK_h`.
