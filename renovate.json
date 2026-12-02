@@ -1,0 +1,91 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Abhängigkeits-Updates für Days & Keys, ausgeführt vom Lab-Jenkins (Job renovate-github), #180. Zusammengeführt wird nur bei allen sechs grünen Pflicht-Checks.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "commitMessageSuffix": "(#180)",
+  "labels": [
+    "chore"
+  ],
+  "timezone": "Europe/Berlin",
+  "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
+  "rangeStrategy": "pin",
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 10,
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": [
+      "security"
+    ],
+    "schedule": [],
+    "minimumReleaseAge": null
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on monday"
+    ]
+  },
+  "customManagers": [
+    {
+      "description": "Cargo-Werkzeuge in den Workflows (taiki-e/install-action, tool: name@version)",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?:tool: |,)(?<depName>cargo-[a-z-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "crate"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Protokoll Abschnitt 16: Bibliotheken aus AUDITS.md und die Rust-Toolchain nur mit gelesenen Release- und Security-Hinweisen, Testvektoren und Nachtrag in AUDITS.md. Renovate öffnet den PR, zusammengeführt wird von Hand.",
+      "matchPackageNames": [
+        "libsodium-sys-stable",
+        "zeroize",
+        "uniffi",
+        "rusqlite",
+        "libsqlite3-sys",
+        "rust"
+      ],
+      "automerge": false,
+      "labels": [
+        "security",
+        "human"
+      ],
+      "prBodyNotes": [
+        "**Von Hand prüfen** (`docs/protokoll.md` Abschnitt 16): Release- und Security-Hinweise lesen, Testvektoren und Negativtests grün, `AUDITS.md` nachziehen."
+      ]
+    },
+    {
+      "description": "Majors nie automatisch.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "human"
+      ]
+    },
+    {
+      "description": "Lockfile-Auffrischung vor gewöhnlichen Updates.",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "prPriority": 5
+    }
+  ],
+  "pip_requirements": {
+    "managerFilePatterns": [
+      "/(^|/)requirements\\.(txt|in)$/"
+    ]
+  }
+}

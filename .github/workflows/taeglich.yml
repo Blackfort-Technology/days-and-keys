@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MPL-2.0
+# Tägliche Prüfung von main auf neue Sicherheitsmeldungen (#180). Ein unveränderter Stand wird
+# sonst nie neu gescannt: Meldungen gegen gepinnte Versionen fielen erst beim nächsten PR auf
+# (#179). Gleiche Werkzeuge und Versionen wie der Job `sicherheit` in ci.yml. Ein roter Lauf
+# meldet GitHub per Mail; zusätzlich öffnet der Lab-Jenkins (days-and-keys-sicherheit) ein Issue.
+name: Täglich
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  advisories:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@861a07ce7084f55488e375df125cdc99bba60eb7 # v2.87.23
+        with:
+          tool: cargo-deny@0.19.9,cargo-audit@0.22.1
+      - name: cargo-deny (Advisories, Lizenzen, verbotene Pakete, Quellen)
+        working-directory: core
+        run: cargo deny --locked check
+      - name: cargo-audit
+        working-directory: core
+        run: cargo audit --deny warnings
