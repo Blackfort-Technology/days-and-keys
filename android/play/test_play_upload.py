@@ -135,7 +135,7 @@ class PlayUploadTest(unittest.TestCase):
         from google.auth.transport.requests import AuthorizedSession
 
         pem = (
-            rsa.generate_private_key(public_exponent=65537, key_size=2048)
+            rsa.generate_private_key(public_exponent=65537, key_size=3072)
             .private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
             .decode()
         )
