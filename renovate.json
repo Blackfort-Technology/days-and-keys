@@ -24,7 +24,8 @@
       "security"
     ],
     "schedule": [],
-    "minimumReleaseAge": null
+    "minimumReleaseAge": null,
+    "commitMessageSuffix": "[SECURITY] (#180)"
   },
   "lockFileMaintenance": {
     "enabled": true,
