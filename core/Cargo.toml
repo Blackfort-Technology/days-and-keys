@@ -13,7 +13,7 @@ publish = false
 
 [workspace.dependencies]
 libsodium-sys-stable = { version = "=1.24.6", features = ["minimal"] }
-zeroize = { version = "=1.9.0", features = ["derive"] }
+zeroize = { version = "=1.9.2", features = ["derive"] }
 rusqlite = { version = "=0.43.0", features = ["bundled"] }
 thiserror = "=2.0.21"
 uniffi = "=0.32.2"
