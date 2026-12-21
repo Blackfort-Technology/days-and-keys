@@ -27,6 +27,7 @@ env:
   GRADLE_VERSION: "9.7.1"
   NDK_VERSION: "29.0.14206865"
   VERSION: "0.1.${{ github.run_number }}"
+  IOS_MARKETING_VERSION: "1.0.0"
   BUNDLETOOL_VERSION: "1.18.3"
   BUNDLETOOL_SHA256: "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29"
   PLAY_PAKET: "de.blackforttec.daysandkeys"
@@ -212,7 +213,7 @@ jobs:
           profdir="$HOME/Library/MobileDevice/Provisioning Profiles"; mkdir -p "$profdir"
           printf '%s' "$APPSTORE_PROFILE" | base64 -d > "$profdir/${PROFILE_UUID}.mobileprovision"
           xcodebuild -project DaysAndKeys.xcodeproj -scheme DaysAndKeys -configuration Release -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/dak.xcarchive" DAK_TEAM_ID="$TEAM" MARKETING_VERSION="${VERSION}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            -archivePath "$RUNNER_TEMP/dak.xcarchive" DAK_TEAM_ID="$TEAM" MARKETING_VERSION="${IOS_MARKETING_VERSION}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_IDENTITY="$SIGNING_IDENTITY" PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
             OTHER_CODE_SIGN_FLAGS="--keychain $kc" archive
           shasum -a 256 "$RUNNER_TEMP/dak.xcarchive/Products/Applications/DaysAndKeys.app/DaysAndKeys"
@@ -234,3 +235,4 @@ jobs:
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/dak.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" "${auth[@]}"
           rm -f "$key" "$p12"
           security delete-keychain "$kc" || true
+
