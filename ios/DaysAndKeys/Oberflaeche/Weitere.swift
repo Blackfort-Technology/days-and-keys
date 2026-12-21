@@ -32,6 +32,9 @@ struct VerlaufSeite: View {
                         ForEach(Array(v.marker.enumerated()), id: \.offset) { _, m in RuleMark(x: .value("Marker", Double(m.lebenstag) + 0.5)).foregroundStyle(.gray.opacity(0.4)) }
                     }
                     .chartYScale(domain: Double(v.min ?? 0)...Double(v.max ?? 10))
+                    // X-Achse fest auf den Zeitraum: sonst zieht der RuleMark(y: 0) bei bipolaren
+                    // Fragen die automatische Domain bis 0 und staucht alle Tage an den rechten Rand.
+                    .chartXScale(domain: Double(heute - tage + 1)...Double(heute + 1))
                     .chartXAxis(.hidden)
                     .frame(height: 220)
                     .accessibilityLabel("Verlauf mit \(v.punkte.count) Einträgen an \(v.tageMitWert) von \(v.tageGesamt) Tagen")
