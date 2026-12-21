@@ -15,7 +15,7 @@ extension AppZustand {
     func demoVorbereiten() {
         switch (try? kern.lage()) ?? .nichtEingerichtet {
         case .nichtEingerichtet:
-            do { try demoEinrichten(); try demoBefuellen() } catch { hinweis = meldung(error) }
+            do { try demoEinrichten(); demoBefuellen() } catch { hinweis = meldung(error) }
         case .gesperrt(let generation, _, _, _):
             if let (a, b) = try? Schluesselbund.lesen(generation: generation) { try? kern.entsperren(kk: a, kkH: b) }
         default: break
@@ -77,13 +77,17 @@ extension AppZustand {
         }
     }
 
-    private func demoBefuellen() throws {
-        let f = try kern.formular(schluessel: "status_jetzt")
-        let fragen = f.gruppen.flatMap { $0.fragen }
-        // etwa 60 Status über 90 Tage, meist morgens und abends
+    /// Legt für ein Status-Formular rückdatierte Einträge an. Beantwortet nur sichtbare, unbedingte
+    /// Fragen: eine zugeklappte Gruppe ("Seit dem letzten Status") oder eine bedingte Frage (nur bei
+    /// passender Einnahme sichtbar) würde den ganzen Status ungültig machen, weil der Kern jede
+    /// Antwort auf eine nicht gezeigte Frage ablehnt und dann den kompletten Eintrag verwirft.
+    private func demoStatusSeed(_ schluessel: String, stunden: [Int], bisTage: Double) {
+        guard let f = try? kern.formular(schluessel: schluessel) else { return }
+        let bedingt: Set<String> = ["wirkung_jetzt", "seit_viele_angefangen"]
+        let fragen = f.gruppen.filter { !$0.zugeklappt }.flatMap { $0.fragen }.filter { !bedingt.contains($0.schluessel) }
         var t = 0.0
-        while t < 90 {
-            for stunde in [8, 20] {
+        while t < bisTage {
+            for stunde in stunden {
                 let antworten = fragen.compactMap { demoAntwort($0, t) }
                 if !antworten.isEmpty {
                     _ = try? kern.statusSpeichern(e: StatusEingabe(formularId: f.id, zeitpunkt: zeit(t, stunde: stunde),
@@ -92,6 +96,13 @@ extension AppZustand {
             }
             t += 1.5
         }
+    }
+
+    private func demoBefuellen() {
+        // Stimmung morgens und abends (status_jetzt) plus ein Tagesabschluss am Abend, der die
+        // Faktoren (Bewegung, Tageslicht ...) für den Verlaufsvergleich liefert.
+        demoStatusSeed("status_jetzt", stunden: [8, 20], bisTage: 90)
+        demoStatusSeed("tagesabschluss", stunden: [21], bisTage: 90)
         // ein Beispiel-Präparat (erfundener, neutraler Name) und ein paar Einnahmen
         let praep = try? kern.praeparatSpeichern(p: PraeparatDaten(id: "", handelsname: "Beispielmittel",
             wirkstoff: nil, staerke: "10 mg", form: "Tablette",
