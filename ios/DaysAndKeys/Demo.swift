@@ -37,8 +37,11 @@ extension AppZustand {
     }
 
     private func demoEinrichten() throws {
+        // Den Schlüsselbund bewusst NICHT nutzen: er verlangt einen Geräte-Code und
+        // Benutzeranwesenheit (Face ID / Code), die ein CI-Simulator nicht hat. Nach
+        // einrichtungAbschliessen ist der Kern ohnehin offen (eigene Sitzung), und da jeder
+        // Demo-Start frisch einrichtet, wird nie neu entsperrt - der Schlüsselbund ist unnötig.
         let e = try kern.einrichtungBeginnen(tageswechselMin: 240)
-        try Schluesselbund.speichern(generation: e.schluessel.generation, kk: e.schluessel.kk, kkH: e.schluessel.kkH)
         let probe = e.probe.map { e.woerter[Int($0)] }
         try kern.einrichtungAbschliessen(probe: probe, kkUmhuellung: nil, kkHUmhuellung: nil)
     }
