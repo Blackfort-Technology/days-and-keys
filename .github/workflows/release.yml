@@ -159,7 +159,7 @@ jobs:
             --name "$VERSION" --spur internal --status "$PLAY_STATUS"
 
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     environment: release
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
