@@ -42,10 +42,21 @@ jobs:
           set -e
           app="$(find dd/Build/Products -name 'DaysAndKeys.app' -maxdepth 3 | head -1)"
           echo "App: $app"
-          dev="iPhone 16 Pro Max"
-          udid="$(xcrun simctl list devices available | grep "$dev (" | head -1 | grep -oiE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')"
-          [ -n "$udid" ] || { echo "Kein $dev verfügbar"; xcrun simctl list devices available | grep -i iphone; exit 1; }
-          echo "UDID: $udid"
+          [ -n "$app" ] || { echo "Keine App gefunden"; exit 1; }
+          echo "== Verfügbare iPhone-Simulatoren =="
+          xcrun simctl list devices available | grep -i iphone || true
+          # Gerät 6.9" wählen: erst ein Pro Max, sonst irgendein iPhone. Pipeline darf set -e nicht auslösen.
+          udid=""
+          for pat in "Pro Max" "iPhone 16 Pro" "iPhone"; do
+            line="$(xcrun simctl list devices available | grep -i "$pat" | head -1 || true)"
+            if [ -n "$line" ]; then
+              udid="$(printf '%s' "$line" | grep -oiE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' || true)"
+              dev="$(printf '%s' "$line" | sed -E 's/ *\(.*//; s/^ *//')"
+            fi
+            [ -n "$udid" ] && break
+          done
+          [ -n "$udid" ] || { echo "Kein iPhone-Simulator verfügbar"; exit 1; }
+          echo "Gerät: $dev  UDID: $udid"
           xcrun simctl boot "$udid" || true
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl install "$udid" "$app"
