@@ -42,18 +42,19 @@ Die App speichert nur, was du selbst einträgst oder einstellst:
 - Einstellungen wie Tageswechsel, Sperrzeit, Erinnerungszeiten und eigene Tagesmarker.
 Viele dieser Angaben sind Gesundheitsdaten im Sinne von Art. 9 DSGVO. Die App zieht daraus keine Schlüsse und gibt keine Bewertungen oder Diagnosen ab. Sie zeigt dir die Angaben als Liste und Verlauf, mit Tageswerten und Mittelwerten über mehrere Tage.
 
-**Verschlüsselung.** Die Einträge liegen verschlüsselt im privaten Speicher der App. Der Schlüssel ist mit einem Schlüssel im Schlüsselspeicher deines Geräts (Android Keystore) geschützt; auf dem iPhone liegt er im Schlüsselbund und verlässt das Gerät nicht. Verwenden lässt er sich nur nach Fingerabdruck, Gesicht oder Geräte-Code. Die Prüfung von Fingerabdruck oder Gesicht übernimmt das Betriebssystem; die App erhält nur das Ergebnis, keine biometrischen Daten.
+**Verschlüsselung.** Die Einträge liegen verschlüsselt im privaten Speicher der App. Der Schlüssel ist mit einem Schlüssel im Schlüsselspeicher deines Geräts (Android Keystore) geschützt; auf dem iPhone liegt er im Schlüsselbund. Dieser Eintrag wird weder mit iCloud abgeglichen noch auf ein anderes Gerät übertragen. Verwenden lässt sich der Schlüssel auf dem Gerät nur nach Fingerabdruck, Gesicht oder Geräte-Code. Deine Sicherungen (Abschnitt 5) enthalten den Schlüssel ebenfalls, dort aber verschlüsselt, sodass er sich nur mit deinen 24 Recovery-Wörtern öffnen lässt. Die Prüfung von Fingerabdruck oder Gesicht übernimmt das Betriebssystem; die App erhält nur das Ergebnis, keine biometrischen Daten.
 
 **Was unverschlüsselt auf dem Gerät liegt:**
 
 - dein Plan für Tiefs, damit die Hilfe-Seite ihn auch gesperrt zeigen kann (in der Sicherung ist er verschlüsselt);
-- der Erinnerungsplan mit Uhrzeiten und neutralen Texten, damit Erinnerungen nach einem Neustart wieder gesetzt werden; er enthält keine Medikamentennamen und keine Werte;
-- die Adresse des Sicherungsordners.
+- der Erinnerungsplan mit Uhrzeiten und neutralen Texten; unter Android speichert ihn die App, damit Erinnerungen nach einem Neustart wieder gesetzt werden, auf dem iPhone übergibt sie ihn an iOS. Er enthält keine Medikamentennamen und keine Werte;
+- die Adresse des Sicherungsordners und technische Angaben wie zufällige Kennungen, Zähler und der Zeitpunkt der letzten Sicherung;
+- auf dem iPhone beim Export (Abschnitt 6) möglicherweise für kurze Zeit eine Zwischenkopie der Tabelle, die iOS beim Speichern anlegt.
 Wer den Code deines Geräts kennt, kann die App öffnen und die Einträge lesen.
 
 ## 4. Keine Übermittlung an uns oder an Dritte
 
-Unter Android fordert die App keine Berechtigung für den Internetzugang an und kann deshalb selbst keine Daten über ein Netz senden. Das iPhone kennt keine solche Berechtigung; die App enthält dort keine Funktion, die Daten über ein Netz sendet. Der Link zu dieser Erklärung öffnet deinen Browser. Sie enthält keine Werbung, keine Analyse- oder Statistikdienste und keine Dienste für Absturzberichte. Über die App selbst erhalten wir keine Einträge, keine Kennungen und keine Nutzungsdaten. Was Google Play und der App Store uns als Anbieter bereitstellen, steht in Abschnitt 9. Die automatische Android-Sicherung in dein Google-Konto und die Übertragung beim Gerätewechsel sind für die App abgeschaltet. Auf dem iPhone sind deine Einträge und dein Plan für Tiefs vom iCloud- und Computer-Backup ausgenommen; die Adresse des Sicherungsordners kann darin enthalten sein.
+Unter Android fordert die App keine Berechtigung für den Internetzugang an und kann deshalb selbst keine Daten über ein Netz senden. Das iPhone kennt keine solche Berechtigung; die App enthält dort keine Funktion, die Daten über ein Netz sendet. Der Link zu dieser Erklärung öffnet deinen Browser und ruft unsere Website auf. Dabei verarbeitet unser Webserver wie bei jedem Besuch technische Daten, etwa deine IP-Adresse; dafür gilt die [Datenschutzerklärung unserer Website](https://blackfort-tec.de/datenschutz). Die App enthält keine Werbung, keine Analyse- oder Statistikdienste und keine Dienste für Absturzberichte. Über die App selbst erhalten wir keine Einträge, keine Kennungen und keine Nutzungsdaten. Was Google Play und der App Store uns als Anbieter bereitstellen, steht in Abschnitt 9. Die automatische Android-Sicherung in dein Google-Konto und die Übertragung beim Gerätewechsel sind für die App abgeschaltet. Auf dem iPhone sind deine Einträge und dein Plan für Tiefs vom iCloud- und Computer-Backup ausgenommen; die Adresse des Sicherungsordners kann darin enthalten sein.
 
 ## 5. Sicherung in einen Ordner deiner Wahl
 
@@ -73,7 +74,7 @@ Erinnerungen plant die App auf deinem Gerät zu den Uhrzeiten, die du einstellst
 
 ## 8. Telefonnummern in der Hilfe
 
-Tippst du in der Hilfe auf eine Nummer, öffnet die App das Wählfeld deines Telefons mit dieser Nummer. Angerufen wird erst, wenn du es dort bestätigst. Die App benachrichtigt niemanden.
+Tippst du in der Hilfe auf eine Nummer, öffnet Android das Wählfeld mit dieser Nummer; das iPhone fragt, ob du anrufen möchtest. Angerufen wird erst, wenn du das bestätigst. Die App benachrichtigt niemanden.
 
 ## 9. Google Play und App Store
 
@@ -83,19 +84,21 @@ Lädst du die App über den App Store, verarbeitet Apple dabei Daten in eigener 
 
 ## 10. Rechtsgrundlage und Speicherdauer
 
-Über die App selbst verarbeiten wir keine personenbezogenen Daten. Die Daten auf deinem Gerät verarbeitest du selbst; sie bleiben dort, bis du sie löschst. Soweit die Statistiken und Absturzberichte aus Google Play und dem App Store (Abschnitt 9) personenbezogen sind, nutzen wir sie nur, um Fehler der App zu finden und zu beheben; Rechtsgrundlage ist unser berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f DSGVO).
+Über die App selbst verarbeiten wir keine personenbezogenen Daten. Die Daten auf deinem Gerät verarbeitest du selbst; sie bleiben dort, bis du sie löschst. Soweit die Statistiken und Absturzberichte aus Google Play und dem App Store (Abschnitt 9) personenbezogen sind, nutzen wir sie nur, um Fehler der App zu finden und zu beheben; Rechtsgrundlage ist unser berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f DSGVO). Die Berichte rufen wir in der Play Console und in App Store Connect ab; wie lange sie dort bereitstehen, legen Google und Apple fest.
 
-Wenn du uns schreibst, verwenden wir deine Nachricht und deine Adresse nur, um zu antworten, und löschen sie, wenn die Anfrage erledigt ist und keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn deine Anfrage mit einem Vertrag zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist, sonst unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).
+Wenn du uns schreibst, verwenden wir deine Nachricht und deine Adresse nur, um zu antworten, und löschen sie, wenn die Anfrage erledigt ist und keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn deine Anfrage mit einem Vertrag zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist, sonst unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Unsere E-Mail-Postfächer liegen bei Microsoft (Microsoft 365); Microsoft ist damit Empfänger deiner Nachricht.
 
 ## 11. Löschen
 
-- Einzelne Einträge löschst du in der App. Sie verschwinden sofort; in älteren Sicherungen bleiben sie höchstens 30 Tage erhalten.
-- Alle Daten auf dem Gerät löschst du, indem du die App deinstallierst oder unter Android in den Einstellungen ihren Speicher löschst. Auf dem iPhone kann der Schlüssel nach dem Löschen der App im Schlüsselbund verbleiben; er enthält keine Einträge.
+- Einzelne Einträge löschst du in der App. Sie verschwinden dort sofort. In älteren Sicherungen bleiben sie enthalten, bis die App diese Sicherungen nach der Regel in Abschnitt 5 löscht. Nutzt du die App regelmäßig, sind das höchstens 30 Tage, sonst kann es länger dauern. Ein Cloud-Anbieter kann gelöschte Dateien zusätzlich eine Zeit lang in seinem Papierkorb aufbewahren.
+- Alle Daten auf dem Gerät löschst du, indem du die App deinstallierst oder unter Android in den Einstellungen ihren Speicher löschst. Auf dem iPhone musst du dafür „App löschen“ wählen; beim Auslagern der App bleiben die Daten auf dem Gerät. Nach dem Löschen kann der Schlüssel im Schlüsselbund verbleiben; er enthält keine Einträge.
 - Die Sicherungen löschst du, indem du die Dateien im Sicherungsordner löschst (Dateien, deren Name mit `dak-` beginnt).
 
 ## 12. Deine Rechte
 
 Du hast nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Da wir keine Daten aus der App haben, kannst du die meisten dieser Rechte direkt in der App ausüben: Einträge ansehen, korrigieren, löschen und als Tabelle exportieren. Für Fragen erreichst du uns unter info@blackfort-tec.de.
+
+**Widerspruchsrecht.** Soweit wir Daten auf Grundlage unseres berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO), kannst du dem aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen. Eine E-Mail an info@blackfort-tec.de genügt.
 
 Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für uns zuständigen Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.
 

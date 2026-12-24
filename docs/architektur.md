@@ -542,6 +542,9 @@ geprüft werden.
   Schlüssel) liegen als verschlüsselte Secrets der Umgebung `release`, nur der Release-Lauf auf
   `main` bzw. einem Tag bekommt sie. Verteilung über TestFlight mit Notfallplan für den Ablauf nach
   90 Tagen (#8, #78). Apple-Konto der Blackfort Technology UG (#10).
+- **Exportangabe (2026-12-24, #112):** Die App nutzt Standardverfahren aus libsodium zusätzlich zur
+  Verschlüsselung von iOS. `ITSAppUsesNonExemptEncryption` steht deshalb nicht mehr auf „false“,
+  die Angabe erfolgt je Build in App Store Connect. Vertrieb nur in Deutschland.
 - **Begründung:** ein Ort für Code, Issues und CI; keine zweite Plattform mit eigenem Zugang.
   Öffentliche Repos bekommen die macOS-Runner ohne Minutenkontingent.
 - **Folgen:** Hash des IPA in der CI protokollieren; Bau nur aus signierten Tags bzw. geprüften
