@@ -153,7 +153,7 @@
     <string name="eintrag_loeschen">Eintrag löschen</string>
     <string name="eintrag_korrigieren">Korrigieren</string>
     <string name="eintrag_loeschen_frage">Eintrag löschen?</string>
-    <string name="eintrag_loeschen_text">Er verschwindet sofort aus der App. In älteren Sicherungen bleibt er höchstens 30 Tage erhalten.</string>
+    <string name="eintrag_loeschen_text">Er verschwindet sofort aus der App. In älteren Sicherungen steht er noch, bis die App sie löscht. Bei regelmäßiger Nutzung dauert das höchstens 30 Tage.</string>
     <string name="eintrag_loeschen_knopf">Löschen</string>
     <string name="eintrag_behalten">Behalten</string>
 

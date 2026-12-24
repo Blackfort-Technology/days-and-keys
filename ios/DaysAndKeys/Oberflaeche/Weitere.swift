@@ -59,9 +59,10 @@ struct EintraegeSeite: View {
     @EnvironmentObject var z: AppZustand
     @State private var stand = 0
     @State private var loeschen: EintragZeile?
+    @State private var tage: Int64 = 60
     var body: some View {
         let heute = z.versuch { try z.kern.heute() } ?? 0
-        let liste = (z.versuch { try z.kern.eintraege(vonTag: heute - 60, bisTag: heute) } ?? []).filter { _ in stand >= 0 }
+        let liste = (z.versuch { try z.kern.eintraege(vonTag: heute - tage, bisTag: heute) } ?? []).filter { _ in stand >= 0 }
         List {
             if liste.isEmpty { Text("Noch keine Einträge.") }
             ForEach(Array(Dictionary(grouping: liste, by: \.datum).sorted { $0.value[0].utcMs > $1.value[0].utcMs }), id: \.key) { tag, eintraege in
@@ -82,9 +83,10 @@ struct EintraegeSeite: View {
                     }
                 }
             }
+            Button("Ältere Einträge laden") { tage += 60 }
         }
         .navigationTitle("Einträge")
-        .confirmationDialog("Wirklich löschen? In älteren Sicherungen steht der Eintrag noch, bis sie nach höchstens 30 Tagen aus der Aufbewahrung fallen.", isPresented: Binding(get: { loeschen != nil }, set: { if !$0 { loeschen = nil } }), titleVisibility: .visible) {
+        .confirmationDialog("Wirklich löschen? In älteren Sicherungen steht der Eintrag noch, bis die App sie löscht. Bei regelmäßiger Nutzung dauert das höchstens 30 Tage.", isPresented: Binding(get: { loeschen != nil }, set: { if !$0 { loeschen = nil } }), titleVisibility: .visible) {
             Button("Löschen", role: .destructive) { if let e = loeschen { z.versuch { try z.kern.eintragLoeschen(datensatzId: e.datensatzId) }; z.geaendert(); stand += 1 }; loeschen = nil }
         }
     }
@@ -255,6 +257,7 @@ struct EinstellungenSeite: View {
             }
             Section("Über") {
                 Text("Days & Keys \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") · Open Source (MPL-2.0)")
+                Link("Datenschutzerklärung", destination: URL(string: "https://blackfort-tec.de/days-and-keys/datenschutz")!)
                 Text("Keine Diagnosen, keine Empfehlungen, keine automatischen Zusammenhänge. Die App ersetzt keine ärztliche Beratung.").font(.caption)
             }
         }

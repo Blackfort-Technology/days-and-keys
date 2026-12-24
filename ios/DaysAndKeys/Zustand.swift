@@ -29,13 +29,15 @@ final class AppZustand: ObservableObject {
     init() {
         let ordner = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
-        var pfad = ordner.appendingPathComponent("dak.sqlite")
+        let pfad = ordner.appendingPathComponent("dak.sqlite")
         #if DEBUG
         if AppZustand.demoAktiv { try? FileManager.default.removeItem(at: pfad) }
         #endif
         // Datenschutzklasse und kein iCloud-Backup (#67): die App sichert selbst verschlüsselt.
+        // Der ganze Ordner, weil die Datenbank beim ersten Start noch nicht existiert.
         var w = URLResourceValues(); w.isExcludedFromBackup = true
-        try? pfad.setResourceValues(w)
+        var ausgenommen = ordner
+        try? ausgenommen.setResourceValues(w)
         try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: ordner.path)
         kern = try! DakKern.neu(pfad: pfad.path, uhr: Systemuhr())
         if case .nichtEingerichtet = (try? kern.lage()) ?? .nichtEingerichtet { seite = .einrichtung }

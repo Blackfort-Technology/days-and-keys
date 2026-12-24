@@ -33,7 +33,8 @@ targets:
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSFaceIDUsageDescription: "Mit Face ID öffnest du deine verschlüsselten Einträge."
-        ITSAppUsesNonExemptEncryption: false
+        # Kein ITSAppUsesNonExemptEncryption: die App nutzt libsodium zusätzlich zur Verschlüsselung
+        # von iOS. Die Angabe steht je Build in App Store Connect (#112, AE-30).
         LSApplicationQueriesSchemes: [tel]
     settings:
       base:
