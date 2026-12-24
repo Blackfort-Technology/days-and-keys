@@ -518,9 +518,9 @@ dependencies = [
 
 [[package]]
 name = "libsodium-sys-stable"
-version = "1.24.6"
+version = "1.24.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6513f7ca2de7338a74fab1e69ffaee2bf9897d111d571915355251e0ca661f5"
+checksum = "dcc12c056289a16c3f71606d95ac8b76d7267b2be069dbd1949ec3ca72a520b2"
 dependencies = [
  "cc",
  "libc",
