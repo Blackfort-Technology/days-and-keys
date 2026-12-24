@@ -255,6 +255,7 @@ struct EinstellungenSeite: View {
             }
             Section("Über") {
                 Text("Days & Keys \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") · Open Source (MPL-2.0)")
+                Link("Datenschutzerklärung", destination: URL(string: "https://blackfort-tec.de/days-and-keys/datenschutz")!)
                 Text("Keine Diagnosen, keine Empfehlungen, keine automatischen Zusammenhänge. Die App ersetzt keine ärztliche Beratung.").font(.caption)
             }
         }

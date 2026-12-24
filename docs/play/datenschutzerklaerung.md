@@ -1,14 +1,14 @@
 # Datenschutzerklärung
 
-für die Android-App „Days & Keys"
+für die App „Days & Keys" auf Android und iPhone
 
-Stand: 4. November 2026
+Stand: 24. Dezember 2026
 
 Veröffentlicht unter https://blackfort-tec.de/days-and-keys/datenschutz. Diese Datei gibt die veröffentlichte Fassung wieder.
 
 ## 1. Kurz gesagt
 
-Days & Keys ist ein persönliches Tagebuch. Was du einträgst, bleibt auf deinem Gerät und ist dort verschlüsselt; welche wenigen Angaben unverschlüsselt liegen, steht in Abschnitt 3. Die App hat keine Berechtigung für das Internet, es gibt kein Konto und keinen Server. Wir, die Blackfort Technology UG (haftungsbeschränkt), bekommen über die App keine Daten von dir. Nur wenn du es einrichtest, legt die App verschlüsselte Sicherungen in einen Ordner, den du selbst auswählst.
+Days & Keys ist ein persönliches Tagebuch. Was du einträgst, bleibt auf deinem Gerät und ist dort verschlüsselt; welche wenigen Angaben unverschlüsselt liegen, steht in Abschnitt 3. Die App baut selbst keine Verbindung ins Internet auf, es gibt kein Konto und keinen Server. Wir, die Blackfort Technology UG (haftungsbeschränkt), bekommen über die App keine Daten von dir. Nur wenn du es einrichtest, legt die App verschlüsselte Sicherungen in einen Ordner, den du selbst auswählst.
 
 ## 2. Anbieter und Kontakt
 
@@ -35,14 +35,14 @@ Weitere Angaben findest du im [Impressum](https://www.blackfort-tec.de/impressum
 Die App speichert nur, was du selbst einträgst oder einstellst:
 
 - Angaben zu deinem Befinden, etwa Stimmung, Antrieb, Konzentration, Unruhe, Anspannung, Müdigkeit, Appetit und körperliche Beschwerden, jeweils mit Zeitpunkt;
-- Ereignisse, etwa Einnahmen, Mahlzeiten, Bewegung, Schlaf, Termine, Belastungen und Krisen;
+- Ereignisse, etwa Einnahmen, Alkohol, Mahlzeiten, Bewegung, Schlaf, Termine, Belastungen und Krisen;
 - Medikamente mit Name, Wirkstoff, Stärke, Einnahmeplan und bestätigten Einnahmen;
 - Tagesabschlüsse, Wochenrückblicke und Notizen;
 - deinen Plan für Tiefs und deine Vertrauenspersonen mit Name und Telefonnummer;
 - Einstellungen wie Tageswechsel, Sperrzeit, Erinnerungszeiten und eigene Tagesmarker.
 Viele dieser Angaben sind Gesundheitsdaten im Sinne von Art. 9 DSGVO. Die App zieht daraus keine Schlüsse und gibt keine Bewertungen oder Diagnosen ab. Sie zeigt dir die Angaben als Liste und Verlauf, mit Tageswerten und Mittelwerten über mehrere Tage.
 
-**Verschlüsselung.** Die Einträge liegen verschlüsselt im privaten Speicher der App. Der Schlüssel ist mit einem Schlüssel im Schlüsselspeicher deines Geräts (Android Keystore) geschützt, der sich nur nach Fingerabdruck, Gesicht oder Geräte-Code verwenden lässt. Die Prüfung von Fingerabdruck oder Gesicht übernimmt Android; die App erhält nur das Ergebnis, keine biometrischen Daten.
+**Verschlüsselung.** Die Einträge liegen verschlüsselt im privaten Speicher der App. Der Schlüssel ist mit einem Schlüssel im Schlüsselspeicher deines Geräts (Android Keystore) geschützt; auf dem iPhone liegt er im Schlüsselbund und verlässt das Gerät nicht. Verwenden lässt er sich nur nach Fingerabdruck, Gesicht oder Geräte-Code. Die Prüfung von Fingerabdruck oder Gesicht übernimmt das Betriebssystem; die App erhält nur das Ergebnis, keine biometrischen Daten.
 
 **Was unverschlüsselt auf dem Gerät liegt:**
 
@@ -53,14 +53,14 @@ Wer den Code deines Geräts kennt, kann die App öffnen und die Einträge lesen.
 
 ## 4. Keine Übermittlung an uns oder an Dritte
 
-Die App fordert keine Berechtigung für den Internetzugang an und kann deshalb selbst keine Daten über ein Netz senden. Sie enthält keine Werbung, keine Analyse- oder Statistikdienste und keine Dienste für Absturzberichte. Über die App selbst erhalten wir keine Einträge, keine Kennungen und keine Nutzungsdaten. Was Google Play uns als Anbieter bereitstellt, steht in Abschnitt 9. Die automatische Android-Sicherung in dein Google-Konto und die Übertragung beim Gerätewechsel sind für die App abgeschaltet.
+Unter Android fordert die App keine Berechtigung für den Internetzugang an und kann deshalb selbst keine Daten über ein Netz senden. Das iPhone kennt keine solche Berechtigung; die App enthält dort keine Funktion, die Daten über ein Netz sendet. Der Link zu dieser Erklärung öffnet deinen Browser. Sie enthält keine Werbung, keine Analyse- oder Statistikdienste und keine Dienste für Absturzberichte. Über die App selbst erhalten wir keine Einträge, keine Kennungen und keine Nutzungsdaten. Was Google Play und der App Store uns als Anbieter bereitstellen, steht in Abschnitt 9. Die automatische Android-Sicherung in dein Google-Konto und die Übertragung beim Gerätewechsel sind für die App abgeschaltet. Auf dem iPhone sind deine Einträge und dein Plan für Tiefs vom iCloud- und Computer-Backup ausgenommen; die Adresse des Sicherungsordners kann darin enthalten sein.
 
 ## 5. Sicherung in einen Ordner deiner Wahl
 
-Wenn du einen Sicherungsordner wählst, legt die App dort automatisch Sicherungsdateien ab. Den Ordner wählst du über den Dateidialog von Android; er kann auf dem Gerät, auf einer Speicherkarte oder bei einem Cloud-Anbieter liegen.
+Wenn du einen Sicherungsordner wählst, legt die App dort automatisch Sicherungsdateien ab. Den Ordner wählst du über den Dateidialog deines Geräts; er kann auf dem Gerät, auf einem Speichermedium oder bei einem Cloud-Anbieter liegen, auf dem iPhone zum Beispiel in iCloud Drive.
 
 - Die Sicherungen sind verschlüsselt. Öffnen lassen sie sich nur mit deinem Schlüssel, den du mit deinen 24 Recovery-Wörtern wiederherstellen kannst. Wir haben diesen Schlüssel nicht.
-- Liegt der Ordner bei einem Cloud-Anbieter, überträgt dessen App die Dateien. Der Anbieter sieht nur verschlüsselte Daten, dazu die Größe, den Zeitpunkt und den Dateinamen. Der Dateiname enthält zufällige Kurzkennungen deines Kontos in der App und deines Geräts sowie eine laufende Nummer, aber keinen Namen und keine Gesundheitsangaben. Für die Verarbeitung beim Anbieter gelten dessen Bedingungen und Datenschutzhinweise; wir haben darauf keinen Einfluss.
+- Liegt der Ordner bei einem Cloud-Anbieter, überträgt dessen App oder das Betriebssystem die Dateien. Der Anbieter sieht nur verschlüsselte Daten, dazu die Größe, den Zeitpunkt und den Dateinamen. Der Dateiname enthält zufällige Kurzkennungen deines Kontos in der App und deines Geräts sowie eine laufende Nummer, aber keinen Namen und keine Gesundheitsangaben. Für die Verarbeitung beim Anbieter gelten dessen Bedingungen und Datenschutzhinweise; wir haben darauf keinen Einfluss.
 - Die App behält die letzten zehn Sicherungen und je eine pro Tag der letzten 30 Tage und löscht ältere Sicherungen im Ordner selbst.
 
 ## 6. Export
@@ -69,26 +69,28 @@ Auf deinen Wunsch und nach Bestätigung mit Fingerabdruck, Gesicht oder Geräte-
 
 ## 7. Benachrichtigungen
 
-Erinnerungen plant die App auf deinem Gerät zu den Uhrzeiten, die du einstellst. Sie laufen nicht über einen Server. Die Texte sind neutral und nennen kein Medikament. Auf dem Sperrbildschirm zeigt Android sie als privat an, je nach deinen Einstellungen also ohne Inhalt.
+Erinnerungen plant die App auf deinem Gerät zu den Uhrzeiten, die du einstellst. Sie laufen nicht über einen Server. Die Texte sind neutral und nennen kein Medikament. Auf dem Sperrbildschirm zeigt Android sie als privat an, je nach deinen Einstellungen also ohne Inhalt. Auf dem iPhone legst du in den Einstellungen unter Mitteilungen fest, ob der Inhalt im Sperrbildschirm sichtbar ist.
 
 ## 8. Telefonnummern in der Hilfe
 
 Tippst du in der Hilfe auf eine Nummer, öffnet die App das Wählfeld deines Telefons mit dieser Nummer. Angerufen wird erst, wenn du es dort bestätigst. Die App benachrichtigt niemanden.
 
-## 9. Google Play
+## 9. Google Play und App Store
 
-Wenn du die App über Google Play lädst, verarbeitet Google dabei Daten in eigener Verantwortung, etwa zu deinem Google-Konto und zum Download. Dafür gelten die [Datenschutzhinweise von Google](https://policies.google.com/privacy). Google stellt uns als Anbieter in der Play Console zusammengefasste Statistiken bereit, etwa zur Zahl der Installationen, und kann uns Absturzberichte zeigen, wenn du in Android erlaubt hast, Diagnosedaten an Google zu senden. Die App selbst sendet nichts.
+Wenn du die App über Google Play lädst, verarbeitet Google dabei Daten in eigener Verantwortung, etwa zu deinem Google-Konto und zum Download. Dafür gelten die [Datenschutzhinweise von Google](https://policies.google.com/privacy). Google stellt uns als Anbieter in der Play Console zusammengefasste Statistiken bereit, etwa zur Zahl der Installationen, und kann uns Absturzberichte zeigen, wenn du in Android erlaubt hast, Diagnosedaten an Google zu senden.
+
+Lädst du die App über den App Store, verarbeitet Apple dabei Daten in eigener Verantwortung, etwa zu deinem Apple Account und zum Download. Dafür gilt die [Datenschutzrichtlinie von Apple](https://www.apple.com/legal/privacy/de-ww/). Apple stellt uns zusammengefasste Statistiken bereit und kann uns Absturzberichte zeigen, wenn du auf dem iPhone erlaubt hast, Analysedaten mit App-Entwicklern zu teilen. Die App selbst sendet nichts.
 
 ## 10. Rechtsgrundlage und Speicherdauer
 
-Über die App selbst verarbeiten wir keine personenbezogenen Daten. Die Daten auf deinem Gerät verarbeitest du selbst; sie bleiben dort, bis du sie löschst. Soweit die Statistiken und Absturzberichte aus Google Play (Abschnitt 9) personenbezogen sind, nutzen wir sie nur, um Fehler der App zu finden und zu beheben; Rechtsgrundlage ist unser berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f DSGVO).
+Über die App selbst verarbeiten wir keine personenbezogenen Daten. Die Daten auf deinem Gerät verarbeitest du selbst; sie bleiben dort, bis du sie löschst. Soweit die Statistiken und Absturzberichte aus Google Play und dem App Store (Abschnitt 9) personenbezogen sind, nutzen wir sie nur, um Fehler der App zu finden und zu beheben; Rechtsgrundlage ist unser berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f DSGVO).
 
 Wenn du uns schreibst, verwenden wir deine Nachricht und deine Adresse nur, um zu antworten, und löschen sie, wenn die Anfrage erledigt ist und keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn deine Anfrage mit einem Vertrag zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist, sonst unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).
 
 ## 11. Löschen
 
 - Einzelne Einträge löschst du in der App. Sie verschwinden sofort; in älteren Sicherungen bleiben sie höchstens 30 Tage erhalten.
-- Alle Daten auf dem Gerät löschst du, indem du die App deinstallierst oder in den Android-Einstellungen ihren Speicher löschst.
+- Alle Daten auf dem Gerät löschst du, indem du die App deinstallierst oder unter Android in den Einstellungen ihren Speicher löschst. Auf dem iPhone kann der Schlüssel nach dem Löschen der App im Schlüsselbund verbleiben; er enthält keine Einträge.
 - Die Sicherungen löschst du, indem du die Dateien im Sicherungsordner löschst (Dateien, deren Name mit `dak-` beginnt).
 
 ## 12. Deine Rechte
